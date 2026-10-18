@@ -1,1 +1,43 @@
-
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Criar projeto Android
+        run: |
+          mkdir www
+          ls *.html
+          cp "$(ls *.html | head -n 1)" www/index.html
+          npm init -y
+          npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+          npx cap init "Apple TV" com.appletv.tv --web-dir=www
+          npx cap add android
+      - name: Ajustar para Android TV
+        run: |
+          python3 - <<'EOF'
+          p='android/app/src/main/AndroidManifest.xml'
+          s=open(p).read()
+          s=s.replace('<application','<uses-feature android:name="android.software.leanback" android:required="false" />\n    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />\n    <application',1)
+          s=s.replace('<category android:name="android.intent.category.LAUNCHER" />','<category android:name="android.intent.category.LAUNCHER" />\n                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />',1)
+          assert 'LEANBACK_LAUNCHER' in s
+          open(p,'w').write(s)
+          EOF
+      - name: Compilar APK
+        run: |
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AppleTV-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
