@@ -1,2 +1,0 @@
-# appletv-tv
-Ejdjdnsj
