@@ -89,7 +89,10 @@ jobs:
       - name: Criar projeto Android
         run: |
           mkdir www
-          cp index.html www/index.html
+          f="$(find . -maxdepth 3 -name index.html -not -path './www/*' -not -path './node_modules/*' | head -n 1)"
+          [ -n "$f" ] || { echo "Envie o index.html para o repositorio"; exit 1; }
+          echo "Usando $f"
+          cp "$f" www/index.html
           npm init -y
           npm i @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/app@7
           npx cap init "iPear" com.ipear.mobile --web-dir=www
