@@ -551,7 +551,7 @@ const VIDEOS=[[/homem-aranha.*um novo dia|spider-man.*brand new day/i,'https://g
 [/pecadores|sinners/i,'https://www.dropbox.com/scl/fi/um7z3mrcn3mue0k6tf1rd/Pecadores.mp4?rlkey=fr1eeq7vfkjhyu9oukp1ggskh&raw=1','2025'],
 [/branquelas|white chicks/i,'https://www.dropbox.com/scl/fi/a6h1otcl1i05l7spap0vp/As-Branquelas.mp4?rlkey=4ac0pab298ydhspsfngex0mlm&raw=1','2004'],
 [/moana 2/i,'https://www.dropbox.com/scl/fi/9bitcbkmf32dc1ryg6b7r/Moana-2.mp4?rlkey=25w5jw70s8ry38sqnueitzfj0&raw=1','2024'],
-[/vingadores.*doutor destino|avengers.*doomsday/i,'https://www.dropbox.com/scl/fi/losebzfm33w2wu4iokcru/Vingadores_-Doutor-Destino.ts?rlkey=z9rvz2p9mc8c652ojnw42cjba&raw=1','2026']];
+[/vingadores.*doutor destino|avengers.*doomsday/i,'https://dl.dropboxusercontent.com/scl/fi/losebzfm33w2wu4iokcru/Vingadores_-Doutor-Destino.ts?rlkey=z9rvz2p9mc8c652ojnw42cjba','2026']];
 /* VIDEOS: [regex, url, ano, legendas opcionais [{l:'Português',u:'https://.../pt.vtt'}]] */
 const vidE=x=>{const t=nm(x)+' '+(x.original_title||x.original_name||''),y=yr(x);return VIDEOS.find(v=>v[0].test(t)&&(!v[2]||!y||v[2]==y))};
 const vidOf=x=>{const h=vidE(x);return h&&h[1]};
@@ -808,7 +808,7 @@ const tr=(subs||[]).map((s,i)=>`<track kind="subtitles" src="${esc(s.u)}" label=
 const isTs=/\.ts(\?|$)/i.test(url);
 $('#fv').innerHTML=`<video ${isTs?'':`src="${esc(url)}"`} autoplay playsinline preload="auto"${tr?' crossorigin="anonymous"':''}>${tr}</video>`;const v=FV=$('#fv video'),k=fKey(url);$('#fsp').style.display='block';fUpd();
 if(isTs){/* .ts (MPEG-TS) nao toca direto no navegador: mpegts.js converte via MSE */
-const boot=()=>{if(FV!==v)return;try{const mp=window.__mp=mpegts.createPlayer({type:'mpegts',isLive:false,url},{enableWorker:false,enableStashBuffer:false,lazyLoadMaxDuration:180,seekType:'range'});mp.attachMediaElement(v);mp.load();mp.play().catch(()=>{})}catch(e){v.onerror&&v.onerror()}};
+const boot=()=>{if(FV!==v)return;try{const mp=window.__mp=mpegts.createPlayer({type:'mpegts',isLive:false,url},{enableWorker:false,enableStashBuffer:false,lazyLoadMaxDuration:180,seekType:'range'});mp.on(mpegts.Events.ERROR,(a,b)=>{console.warn('mpegts',a,b);v.onerror&&v.onerror()});mp.attachMediaElement(v);mp.load();mp.play().catch(()=>{})}catch(e){v.onerror&&v.onerror()}};
 if(window.mpegts)boot();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js';sc.onload=boot;sc.onerror=()=>v.onerror&&v.onerror();document.head.append(sc)}}
 v.onerror=()=>{$('#fsp').style.display='none';$('#fm').style.display='flex';$('#fm').textContent='Não foi possível carregar o vídeo.'};
 v.onloadedmetadata=()=>{let s=0;try{s=+localStorage.getItem(k)||0}catch(e){}if(s>5&&v.duration&&s<v.duration-60){v.currentTime=s;fMsg('Continuando de '+fmt(s))}fUpd()};
