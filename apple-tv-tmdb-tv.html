@@ -623,6 +623,7 @@ const lg=(D.spoken_languages||[]).map(l=>l.english_name?esc(l.name||l.english_na
 h+=`<h2 class="rt" id="sbt">Sobre</h2><div class="sob"><div class="sb f" tabindex="0"><h3>${esc(nm(D))}</h3>${esc(gn)}<br><br>${esc(D.overview)}</div><div class="sb f" tabindex="0"><h3>Informações</h3><small>Lançamento</small>${dt(D.release_date||D.first_air_date)}${rt?`<small>Duração</small>${rt} min`:''}${D.number_of_seasons?`<small>Temporadas</small>${D.number_of_seasons}`:''}<small>Região de origem</small>${esc(org)}<small>Nota</small>★ ${(D.vote_average||0).toFixed(1)}</div><div class="sb f" tabindex="0"><h3>Idiomas</h3><small>Áudio original</small>${esc(D.original_language?LN.of(D.original_language):'')}<small>Idiomas falados</small>${lg||'—'}</div></div>`;
 $('#dx').innerHTML=h;if(t=='tv'&&sn.length)season(D.id,sn[0].season_number)}
 $('#det').addEventListener('focusin',e=>{const d=$('#det');if(e.target.closest&&e.target.closest('#dx'))d.classList.add('sc');else if(e.target.closest&&e.target.closest('.dh'))d.classList.remove('sc')});
+$('#det').addEventListener('scroll',()=>{const d=$('#det');d.classList.toggle('sc',d.scrollTop>60)},{passive:true});
 async function season(id,n){const r=await g(`/tv/${id}/season/${n}`);if(!cur||cur.id!=id||!$('#eps'))return;
 $('#eps').innerHTML=(r.episodes||[]).map(e=>`<div class="cw"><div class="c ep f" tabindex="0"><img src="${e.still_path?IM+'w300'+e.still_path:IM+'w300'+(cur.backdrop_path||'')}"><span class="dur">&#9654; ${e.runtime?e.runtime+' min':''}</span></div><div class="et"><small>EPISÓDIO ${e.episode_number}</small><b>${esc(e.name)}</b><p>${esc(e.overview)}</p><i>${dt(e.air_date)}</i></div></div>`).join('')}
 async function trailer(key){if(!key){const r=await g(`/${cur.media_type}/${cur.id}/videos`,'&include_video_language=pt,en'),v=(r.results||[]).filter(v=>v.site=='YouTube'),t=v.find(v=>v.type=='Trailer')||v[0];if(!t)return tz('Trailer indisponível');key=t.key}
@@ -918,11 +919,13 @@ if(sa2&&a.id=='bpm'&&d=='R'){sa2.focus({preventScroll:true});return}
 if(sa2&&a.id=='sa'){if(d=='L'&&bp2)bp2.focus({preventScroll:true});else if(d=='D'){const f=$$('#main .f').find(e=>e.offsetParent&&!e.closest('[hidden]'));f&&f.focus({preventScroll:true});$('#main').scrollTo({top:0,behavior:'smooth'})}return}
 if(d=='L'&&(a.id=='hw'||(rw&&fs[0]===a&&a.closest('#main')))){const b=$('#bpm');if(b){b.focus({preventScroll:true});$('#main').scrollTo({top:0,behavior:'smooth'})}return}
 if(d=='R'&&a.closest('#dmenu')){dyMenu(false);const f=$$('#main .f').find(e=>e.offsetParent&&!e.closest('[hidden]'));f&&f.focus({preventScroll:true});return}}
-const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best,bs=1e9;
-for(const e of els){const q=e.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,h=d=='R'||d=='L';
+let best=null;
+if(open&&(d=='R'||d=='L')){const cont=a.closest('#dx .row,#dx .ssn,#dx .sob');if(cont){const fs=[...cont.querySelectorAll('.f')].filter(e=>e.offsetParent),i=fs.indexOf(a);if(i>=0)best=fs[i+(d=='R'?1:-1)]||null}}
+const r=a.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let bs=1e9;
+for(const e of best?[]:els){const q=e.getBoundingClientRect(),x=q.left+q.width/2-cx,y=q.top+q.height/2-cy,h=d=='R'||d=='L';
 const p=d=='R'?x:d=='L'?-x:d=='D'?y:-y,s=h?Math.abs(y):Math.abs(x);if(p<=4)continue;const sc=p+s*2.5;if(sc<bs){bs=sc;best=e}}
 if(!best)return;best.focus({preventScroll:true});const box=open?$('#det'):$('#main');
-if(open&&best.closest('#dx')){const rw=best.closest('.row,.sob,.ssn')||best,rm=parseFloat(getComputedStyle(document.documentElement).fontSize);box.scrollTo({top:Math.max(0,rw.getBoundingClientRect().top+box.scrollTop-13*rm),behavior:'smooth'})}else if(best.closest('.top'))box.scrollTo({top:0,behavior:'smooth'});else if(!best.closest('#tn')&&!best.closest('#sb')&&!best.closest('#kb'))best.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}
+if(open&&best.closest('#dx')){const rw=best.closest('.row,.sob,.ssn')||best,rm=parseFloat(getComputedStyle(document.documentElement).fontSize);box.scrollTo({top:Math.max(0,rw.getBoundingClientRect().top+box.scrollTop-13*rm),behavior:'smooth'});if(rw.classList&&rw.classList.contains('row'))rw.scrollTo({left:Math.max(0,best.getBoundingClientRect().left-rw.getBoundingClientRect().left+rw.scrollLeft-4.5*rm),behavior:'smooth'})}else if(best.closest('.top'))box.scrollTo({top:0,behavior:'smooth'});else if(!best.closest('#tn')&&!best.closest('#sb')&&!best.closest('#kb'))best.scrollIntoView({block:'center',inline:'center',behavior:'smooth'})}
 const KM={ArrowRight:'R',ArrowLeft:'L',ArrowDown:'D',ArrowUp:'U'};
 addEventListener('keydown',e=>{const back=e.key=='Escape'||e.key=='Backspace'||e.keyCode==4||e.key=='GoBack'||e.keyCode==10009||e.keyCode==461||e.key=='BrowserBack'||e.key=='XF86Back';
 if(DK.on&&!DK.exp&&!back&&!fOn()&&!$('#pl').classList.contains('on'))return;
