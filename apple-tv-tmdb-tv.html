@@ -808,7 +808,7 @@ const tr=(subs||[]).map((s,i)=>`<track kind="subtitles" src="${esc(s.u)}" label=
 const isTs=/\.ts(\?|$)/i.test(url);
 $('#fv').innerHTML=`<video ${isTs?'':`src="${esc(url)}"`} autoplay playsinline preload="auto"${tr?' crossorigin="anonymous"':''}>${tr}</video>`;const v=FV=$('#fv video'),k=fKey(url);$('#fsp').style.display='block';fUpd();
 if(isTs){/* .ts (MPEG-TS) nao toca direto no navegador: mpegts.js converte via MSE */
-const boot=()=>{if(FV!==v)return;try{const mp=window.__mp=mpegts.createPlayer({type:'mpegts',isLive:false,url},{enableWorker:true,lazyLoadMaxDuration:180,seekType:'range'});mp.attachMediaElement(v);mp.load();mp.play().catch(()=>{})}catch(e){v.onerror&&v.onerror()}};
+const boot=()=>{if(FV!==v)return;try{const mp=window.__mp=mpegts.createPlayer({type:'mpegts',isLive:false,url},{enableWorker:false,enableStashBuffer:false,lazyLoadMaxDuration:180,seekType:'range'});mp.attachMediaElement(v);mp.load();mp.play().catch(()=>{})}catch(e){v.onerror&&v.onerror()}};
 if(window.mpegts)boot();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js';sc.onload=boot;sc.onerror=()=>v.onerror&&v.onerror();document.head.append(sc)}}
 v.onerror=()=>{$('#fsp').style.display='none';$('#fm').style.display='flex';$('#fm').textContent='Não foi possível carregar o vídeo.'};
 v.onloadedmetadata=()=>{let s=0;try{s=+localStorage.getItem(k)||0}catch(e){}if(s>5&&v.duration&&s<v.duration-60){v.currentTime=s;fMsg('Continuando de '+fmt(s))}fUpd()};
