@@ -805,14 +805,18 @@ function fUpd(){const v=FV;if(!v)return;const d=v.duration||0,c=v.currentTime||0
 function playFilm(url,title,meta,ov,subs){history.pushState({f:1},'');const p=$('#fp');p.classList.add('on');p.classList.remove('hide');$('#fti').textContent=title;$('#fsub').textContent=meta||'';FINFO=ov||'';FM=null;$('#fmenu').style.display='none';$('#fm').style.display='none';$('#fsp').style.display='none';FV=null;fFoc('bar');
 if(/\.(mp4|m3u8|webm|mov|ts)(\?|$)/i.test(url)){$('#fc').style.display='flex';CWI={pp:(cur&&cur.poster_path)||'',va:(cur&&cur.vote_average)||0,y:(cur&&yr(cur))||'',id:cur&&cur.id,mt:cur&&cur.media_type,bd:(cur&&(cur.backdrop_path||cur.poster_path))||'',t:title,m:meta||'',o:ov||'',u:url,s:subs||null};
 const tr=(subs||[]).map((s,i)=>`<track kind="subtitles" src="${esc(s.u)}" label="${esc(s.l)}" srclang="${esc(s.c||'pt')}"${i?'':' default'}>`).join('');
-$('#fv').innerHTML=`<video src="${esc(url)}" autoplay playsinline preload="auto"${tr?' crossorigin="anonymous"':''}>${tr}</video>`;const v=FV=$('#fv video'),k=fKey(url);$('#fsp').style.display='block';fUpd();
+const isTs=/\.ts(\?|$)/i.test(url);
+$('#fv').innerHTML=`<video ${isTs?'':`src="${esc(url)}"`} autoplay playsinline preload="auto"${tr?' crossorigin="anonymous"':''}>${tr}</video>`;const v=FV=$('#fv video'),k=fKey(url);$('#fsp').style.display='block';fUpd();
+if(isTs){/* .ts (MPEG-TS) nao toca direto no navegador: mpegts.js converte via MSE */
+const boot=()=>{if(FV!==v)return;try{const mp=window.__mp=mpegts.createPlayer({type:'mpegts',isLive:false,url},{enableWorker:true,lazyLoadMaxDuration:180,seekType:'range'});mp.attachMediaElement(v);mp.load();mp.play().catch(()=>{})}catch(e){v.onerror&&v.onerror()}};
+if(window.mpegts)boot();else{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/mpegts.js@1.7.3/dist/mpegts.min.js';sc.onload=boot;sc.onerror=()=>v.onerror&&v.onerror();document.head.append(sc)}}
 v.onerror=()=>{$('#fsp').style.display='none';$('#fm').style.display='flex';$('#fm').textContent='Não foi possível carregar o vídeo.'};
 v.onloadedmetadata=()=>{let s=0;try{s=+localStorage.getItem(k)||0}catch(e){}if(s>5&&v.duration&&s<v.duration-60){v.currentTime=s;fMsg('Continuando de '+fmt(s))}fUpd()};
 v.onwaiting=()=>$('#fsp').style.display='block';v.onplaying=v.oncanplay=()=>$('#fsp').style.display='none';
 v.ontimeupdate=()=>{fUpd();if(Date.now()-fsave>5000){fsave=Date.now();try{localStorage.setItem(k,v.currentTime)}catch(e){}cwSave(v)}};
 v.onplay=()=>{$('#fpi').innerHTML='&#9654;';fPoke()};v.onpause=()=>{$('#fpi').innerHTML='&#10074;&#10074;';fPoke()};v.onended=()=>{try{localStorage.removeItem(k)}catch(e){}history.back()};fPoke()}
 else{$('#fc').style.display='none';$('#fv').innerHTML=`<iframe src="${esc(url)}" width="640" height="480" allow="autoplay;fullscreen;encrypted-media" allowfullscreen></iframe>`}}
-function closeFilm(){clearTimeout(fhide);if(FV){cwSave(FV);try{localStorage.setItem(fKey(FV.currentSrc||FV.src),FV.currentTime)}catch(e){}try{FV.pause()}catch(e){}}FV=null;FM=null;$('#fmenu').style.display='none';$('#fv').innerHTML='';$('#fp').classList.remove('on');cwDone()}
+function closeFilm(){clearTimeout(fhide);if(window.__mp){try{window.__mp.destroy()}catch(e){}window.__mp=null}if(FV){cwSave(FV);try{localStorage.setItem(fKey(FV.currentSrc||FV.src),FV.currentTime)}catch(e){}try{FV.pause()}catch(e){}}FV=null;FM=null;$('#fmenu').style.display='none';$('#fv').innerHTML='';$('#fp').classList.remove('on');cwDone()}
 /* dir = -1 volta, 1 avança; apertando várias vezes seguidas o salto aumenta: 10,10,20,30,60,120 s */
 function fseek(dir){if(!FV)return;const n=Date.now();fcnt=(n-flast<700&&fdir==dir)?fcnt+1:0;flast=n;fdir=dir;const a=[10,10,20,30,60,120][Math.min(fcnt,5)];FV.currentTime=Math.max(0,Math.min(FV.duration||1e9,FV.currentTime+dir*a));fMsg((dir>0?'+':'−')+a+' s');fUpd();fPoke()}
 const ftog=()=>{if(FV){FV.paused?FV.play():FV.pause();fPoke()}};
