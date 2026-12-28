@@ -549,8 +549,24 @@ const dt=s=>s?s.split('-').reverse().join('/'):'';
 /* Vídeos por título. Link direto .mp4/.m3u8/.webm = nosso player com controles. Outro link (embed) abre em tela cheia sem controles nossos. */
 const VIDEOS=[[/homem-aranha.*um novo dia|spider-man.*brand new day/i,'https://google.com'],
 [/pecadores|sinners/i,'https://www.dropbox.com/scl/fi/um7z3mrcn3mue0k6tf1rd/Pecadores.mp4?rlkey=fr1eeq7vfkjhyu9oukp1ggskh&raw=1','2025'],
+[/cara de um focinho de outro|hoppers/i,'https://www.dropbox.com/scl/fi/zkdhjrkzfy16mjmil9oqw/Cara-de-Um-Focinho-de-Outro.2026.1080p.Bluray.x264.DUAL.5.1.mp4?rlkey=sq1fd5lylgw1b6ftrhmtvrcw5&raw=1','2026'],
 [/branquelas|white chicks/i,'https://www.dropbox.com/scl/fi/a6h1otcl1i05l7spap0vp/As-Branquelas.mp4?rlkey=4ac0pab298ydhspsfngex0mlm&raw=1','2004'],
 [/moana 2/i,'https://www.dropbox.com/scl/fi/9bitcbkmf32dc1ryg6b7r/Moana-2.mp4?rlkey=25w5jw70s8ry38sqnueitzfj0&raw=1','2024'],
+[/chiquititas/i,'https://www.dropbox.com/scl/fi/9zy7k8xg1yayul4reml1o/Chiquititas-EP-1x244.mp4?rlkey=zay6xalopygtrorjn61xd6vpv&raw=1'],
+[/the beauty|lindos de morrer/i,'https://www.dropbox.com/scl/fi/w56q9evo8aznsb8u3mo03/The-Beauty-Lindos-de-Morrer-EP-1x1.mp4?rlkey=o11sqfyo8uuqcev9b2fmla8zh&raw=1'],
+[/annabelle.*(volta|comes)|annabelle 3/i,'https://www.dropbox.com/scl/fi/vpfuef7j467q1280yqxtt/Annabelle.3.De.Volta.Para.Casa.2019.1080p.WEB-DL.DUAL.5.1.mkv?rlkey=0jbz1vfh9f81p9o6q5nsg75co&raw=1','2019'],
+[/euphoria/i,'https://www.dropbox.com/scl/fi/8hv85kc8xlfd2zo8akp43/Euphoria.S02E01.720p.WEB-DL.DUAL.mkv?rlkey=ghymjsvx2xplciot0vwa3xj3r&raw=1','2019'],
+[/a subst.ncia|the substance/i,'https://www.dropbox.com/scl/fi/n8o10hxgwk7jwe5dp7so8/A-Subst-ncia.mp4?rlkey=grhorwt19tmwqio85jk5xbmxa&raw=1','2024'],
+[/five nights at freddy.?s 2|five nights.*freddy.?s 2/i,'https://www.dropbox.com/scl/fi/7rk4oye877mdy41e4q3ce/Five.Nights.At.Freddys.2.2025.mkv?rlkey=blksjl0mt0esx3qfydjc7j5up&raw=1','2025'],
+[/wicked.*for good|wicked 2/i,'https://www.dropbox.com/scl/fi/q57jd5eu1hhphzmsq88ok/Wicked.For.Good.2025.1080p.CAMRip.Dublado.V.3.mkv?rlkey=l11m7eheii13cbusl4ho0ulx5&raw=1','2025'],
+[/barbie.*(tr.s|três).*mosqueteiras|barbie.*three musketeers/i,'https://www.dropbox.com/scl/fi/hw7yntawwrd645yn33jwl/Barbie-E-as-Tr-s-Mosqueteiras.mp4?rlkey=vw3qdn8y8cvrrapv1t9xivbl4&raw=1','2009'],
+[/barbie.*pequena polegar|barbie.*thumbelina/i,'https://www.dropbox.com/scl/fi/qi4i47z7c5fle7aivg4pj/Barbie-Em-a-Pequena-Polegar.mp4?rlkey=k9t5z2v7glnf079e99oe1lmpp&raw=1','2009'],
+[/it:?.*cap.tulo dois|it chapter two/i,'https://www.dropbox.com/scl/fi/z6un11hci8r49v01reibf/IT.Capitulo.Dois.2019.720p.WEB-DL.x264.DUBLADO-LAPUMiA.mp4?rlkey=b73hr75qoxn5ldsbmah3d2edu&raw=1','2019'],
+[/como treinar o seu drag.o|how to train your dragon/i,'https://www.dropbox.com/scl/fi/4h95w5syafsqh2s3sri81/Como-Treinar-o-Seu-Drag-o.mp4?rlkey=fq69v63hmy6k0swq94vb01yhr&raw=1'],
+[/telefone preto 2|black phone 2/i,'https://www.dropbox.com/scl/fi/exti9z4pj27tlcdwdp0du/Telefone.Preto.2.2025.1080p.WEB-DL.DUAL.5.1.mkv?rlkey=yqirm6tw7buvisclvp78on8lp&raw=1','2025'],
+[/bob esponja.*(cal.a|squarepants)|spongebob.*search for squarepants/i,'https://www.dropbox.com/scl/fi/1d82t4nmxupopm721pzd8/The.SpongeBob.Movie.Search.for.SquarePants.2025.1080p.CAMRip.Dublado.V.2.Official.mkv?rlkey=862h00g0af466cpx4vu05zf1b&raw=1','2025'],
+[/chica vampiro/i,'https://www.dropbox.com/scl/fi/a2608o9g6b37y2xjfimq8/Chica-Vampiro-S01-Completa-720p-WEB-DL-In-Sync.mkv?rlkey=24i32l1p0rd36h906q1v1qmqz&raw=1','2013'],
+[/incr.vel mundo de gumball|amazing world of gumball|gumball/i,'https://www.dropbox.com/scl/fi/5x4g2x1v8z2w3y4r5e6f7/O.Incrivel.Mundo.de.Gumball.S01E01.1080p.WEB-DL.DUBLADO.mkv?rlkey=1c2b3d4e5f6a7b8c9d0e1f2a3b4c5d6e&raw=1'],
 [/vingadores.*doutor destino|avengers.*doomsday/i,'https://dl.dropboxusercontent.com/scl/fi/losebzfm33w2wu4iokcru/Vingadores_-Doutor-Destino.ts?rlkey=z9rvz2p9mc8c652ojnw42cjba','2026']];
 /* VIDEOS: [regex, url, ano, legendas opcionais [{l:'Português',u:'https://.../pt.vtt'}]] */
 const vidE=x=>{const t=nm(x)+' '+(x.original_title||x.original_name||''),y=yr(x);return VIDEOS.find(v=>v[0].test(t)&&(!v[2]||!y||v[2]==y))};
